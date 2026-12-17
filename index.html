@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulpit doradcy kredytowego</title>
+<meta name="claude:search" content="Pulpit pracy doradcy kredytu hipotecznego: ekran Dzisiaj z zadaniami, blokadami spraw, etapami i terminami, lista spraw z filtrami, karta klienta z dokumentami, ofertami, notatkami i następnym krokiem. Kalkulator rat i porównywarka wariantów kredytu z analizą refinansowania i eksportem podsumowania do PDF. Szablony wiadomości do klienta. Działa jak proste CRM dla doradcy, z własnymi produktami banków, szablonami i listami dokumentów ustawianymi przez doradcę.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--soft:#f7f5f2;--ink:#1e1810;--mut:#666;--line:#ece7df;--sh:0 12px 34px rgba(30,24,16,.08);--teal:#86704f;--gold:#9f8969;--top:#0f0f0f;--cl:#a8322d;--amb:#8f5f00;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Open Sans",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:220px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px;font-weight:600}
+button.p{background:var(--gold);color:#fff;border-color:var(--gold);border-radius:999px;padding-inline:20px}button.p:hover{background:#8a7353}
+button.w{background:var(--cl);color:var(--on);border-color:var(--cl)}
+button.g{background:none;border-color:transparent;color:var(--teal);padding-inline:8px}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--teal)}
+h1{font-family:Montserrat,Helvetica,Arial,sans-serif;font-weight:600;border-left:3px solid var(--gold);padding-left:16px;font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 6px}
+h2{font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:19px;font-weight:600;margin:0 0 12px}
+h3{font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:16px;margin:0 0 8px}
+.top{position:sticky;top:0;z-index:20;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(30,24,16,.05);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px max(3vw,16px)}
+.top b{font-family:Montserrat,Helvetica,Arial,sans-serif;font-weight:600;white-space:nowrap;letter-spacing:.01em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--ink);font-weight:500;font-family:Montserrat,Helvetica,Arial,sans-serif;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;opacity:.75}
+.top nav a.on{opacity:1;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+.srch{position:relative;flex:1 1 220px;max-width:420px;margin-left:auto}
+.srch input{background:var(--soft);border-color:var(--line);color:var(--ink);border-radius:999px;padding-inline:16px}
+.srch input::placeholder{color:var(--mut)}
+.res{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0003;overflow:hidden}
+.res a{display:block;padding:10px 12px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.res a:first-child{border-top:0}.res a:hover,.res a.hl{background:var(--soft)}
+.sv{font-size:13px;white-space:nowrap;opacity:.85}
+.sv i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:6px}
+.sv.warn i{background:#f0b45a}
+main{max-width:1240px;margin:0 auto;padding:36px max(3vw,16px) 64px}
+.sub{color:var(--mut);margin:0 0 18px}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.pn{background:var(--card);border-radius:0;padding:22px;margin-bottom:22px;box-shadow:var(--sh)}
+.pn.hot{box-shadow:inset 3px 0 0 var(--gold),var(--sh)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.grow{flex:1 1 220px}
+.m{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.cl{color:var(--cl);border-color:currentColor;background:none}
+.tag.tl{color:var(--teal);border-color:currentColor;background:none}
+.tag.am{color:var(--amb);border-color:currentColor;background:none}
+.ck{width:44px;height:44px;padding:0;border-radius:50%;font-size:18px;line-height:1;flex:none}
+.pipe{display:grid;gap:8px}
+.pipe button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;text-align:left;font-weight:500;padding:10px 12px;border-color:transparent;border-radius:0;font-family:Montserrat,Helvetica,Arial,sans-serif}.pipe button:hover{background:var(--soft)}
+.nr{display:inline-grid;place-items:center;min-width:30px;height:30px;background:var(--gold);color:#fff;font:600 16px/1 Montserrat,Helvetica,Arial,sans-serif;font-style:normal;margin-right:10px;vertical-align:middle}
+.pipe .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.pipe .bar span{display:block;height:100%;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{border-radius:99px;font-weight:500;padding:8px 14px}
+.chips button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;border-top:0}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 4px}
+.steps button{flex:1 1 140px;border-radius:0;font:500 14px/1.2 Montserrat,Helvetica,Arial,sans-serif;padding:8px 10px;background:var(--card);border-color:var(--line);text-align:left;display:flex;align-items:center}
+.steps .nr{background:var(--soft);color:var(--mut);min-width:26px;height:26px;font-size:14px}.steps button.d .nr,.steps button.on .nr{background:var(--gold);color:#fff}
+.steps button.d{color:var(--mut)}
+.steps button.on{border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold);font-weight:600}
+.hdr{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-radius:0;font-weight:500;font-size:14px;padding:8px 10px;min-height:40px}
+.seg button.on.brak{background:var(--cl);color:var(--on)}
+.seg button.on.chk{background:var(--amb);color:var(--on)}
+.seg button.on.ok{background:var(--gold);color:#fff}
+.call{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.call.cl{box-shadow:inset 4px 0 0 var(--cl)}
+.big{font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.05}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-top:12px}
+.kv div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:19px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:end}
+input[type=range]{padding:0;border:0;background:none;min-height:44px;accent-color:var(--teal)}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.vc{background:var(--soft);padding:16px}
+.mt{margin-top:10px}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:14px;margin-top:8px}
+.mb .b{grid-column:1/-1;height:8px;background:var(--card);border-radius:4px;overflow:hidden}
+.mb .b span{display:block;height:100%;background:var(--mut)}
+.mb.best .b span{background:var(--gold)}.mb.best strong{color:var(--teal)}
+.sim{font-size:13px;color:var(--amb);font-weight:600;margin-top:8px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{padding:9px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.empty{color:var(--mut);padding:10px 0}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#1a181799}
+.dlg{padding:20px;display:grid;gap:12px}
+.dlg .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:#fff;border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;z-index:50;box-shadow:0 8px 24px #0005;max-width:calc(100% - 24px)}
+.toast button{background:none;color:var(--gold);border-color:var(--gold);border-radius:999px;min-height:36px;padding:4px 12px}
+.foot{font-size:13px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#pdfsrc{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1e1810;padding:48px;font:14px/1.45 "Open Sans",Arial,sans-serif}
+#pdfsrc table{font-size:12.5px}#pdfsrc th,#pdfsrc td{border-top:1px solid #ddd;padding:7px 6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.sl{grid-template-columns:minmax(0,1fr) 110px}}
+.pc{background:var(--soft);padding:14px;display:grid;gap:10px}
+.note{background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:inset 4px 0 0 var(--amb)}
+.hero{background:var(--card);box-shadow:var(--sh);padding:clamp(20px,4vw,40px);margin-bottom:18px}
+.hero ol{padding-left:20px;margin:12px 0 18px}.hero li{margin:6px 0}
+.ph{font-size:13px;color:var(--mut)}.ph code{background:var(--soft);padding:1px 5px;border-radius:4px}
+@media(max-width:700px){.top{position:static}.top nav a{padding:10px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <b>Pulpit doradcy · Wiktoria Kot</b>
+  <nav id="nav">
+    <a href="#dzisiaj" data-r="dzisiaj">Dzisiaj</a>
+    <a href="#sprawy" data-r="sprawy">Sprawy</a>
+    <a href="#porownywarka" data-r="por">Porównywarka</a>
+    <a href="#ustawienia" data-r="ust">Ustawienia</a>
+  </nav>
+  <div class="srch">
+    <input id="q" type="search" placeholder="Szukaj klienta lub nr sprawy  ( / )" autocomplete="off" aria-label="Szukaj klienta lub numeru sprawy">
+    <div class="res" id="res" hidden></div>
+  </div>
+  <span class="sv" id="sv"><i></i>Zapisano</span>
+</header>
+<main id="app"><p>Ładowanie pulpitu…</p></main>
+<dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
+<div id="toast" class="toast" hidden></div>
+<div id="pdfsrc" aria-hidden="true"></div>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const day=o=>{const t=new Date();t.setDate(t.getDate()+o);return ymd(t)};
+const TODAY=ymd(new Date());
+const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const diff=s=>Math.round((parse(s)-parse(TODAY))/864e5);
+const DN=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'];
+const fd=s=>{if(!s)return'—';const d=diff(s);if(d===0)return'dziś';if(d===1)return'jutro';if(d===-1)return'wczoraj';const t=parse(s);return DN[t.getDay()]+' '+pad(t.getDate())+'.'+pad(t.getMonth()+1)};
+const fdl=s=>{if(!s)return'—';const t=parse(s);return pad(t.getDate())+'.'+pad(t.getMonth()+1)+'.'+t.getFullYear()};
+const num=(n,d=0)=>Number(n||0).toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const zl=n=>num(n)+' zł';
+const pc=n=>Number(n||0).toLocaleString('pl-PL',{maximumFractionDigits:2})+'%';
+const now=()=>{const t=new Date();return pad(t.getHours())+':'+pad(t.getMinutes())};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const ETAPY=['Nowa konsultacja','Dokumenty','Analiza','Wniosek','Decyzja'];
+const DOCST=[['brak','Brak','brak'],['do sprawdzenia','Do sprawdzenia','chk'],['otrzymany','Otrzymany','ok']];
+const LKEY='wk-pulpit-doradcy-v2',UKEY='wk-pulpit-ui-v2';
+
+/* ---------- ustawienia domyślne (zmienia je doradca) ---------- */
+const DEFDOCS={zakup:['Dowody osobiste','Zaświadczenie o dochodach','Wyciągi z konta, 6 mies.','Umowa przedwstępna','Odpis księgi wieczystej'],refinansowanie:['Dowód osobisty','Zaświadczenie o dochodach','Umowa obecnego kredytu','Zaświadczenie o saldzie zadłużenia','Odpis księgi wieczystej']};
+const DEFTPL={
+ dok:{n:'Prośba o dokumenty',s:'Brakujące dokumenty do wniosku kredytowego',b:'Dzień dobry,\n\ndziękuję za dotychczas przesłane dokumenty. Aby przejść do analizy w banku, potrzebuję jeszcze:\n{brakujace_dokumenty}\n\nNajlepiej, jeśli prześlą je Państwo do {termin}. W razie pytań chętnie pomogę.\n\n{podpis}'},
+ przyp:{n:'Przypomnienie',s:'Przypomnienie – {nastepny_krok}',b:'Dzień dobry,\n\nuprzejmie przypominam o: {nastepny_krok}.\nTermin: {termin_kroku}.\n\nDzięki temu nie stracimy ważności przygotowanych ofert. Jeśli coś stoi na przeszkodzie, proszę o krótką informację.\n\n{podpis}'},
+ pods:{n:'Podsumowanie spotkania',s:'Podsumowanie naszego spotkania',b:'Dzień dobry,\n\ndziękuję za spotkanie. Krótko podsumowuję ustalenia:\n\nCel: {cel}, kwota ok. {kwota}, okres {okres} lat.\n\nOmówione warianty:\n{warianty}\n\nKolejny krok: {nastepny_krok} (do {termin_kroku}).\n\nPrzy oprocentowaniu zmiennym podane raty są symulacją i mogą się zmienić.\n\n{podpis}'}
+};
+const PH=['klient','cel','kwota','okres','brakujace_dokumenty','termin','nastepny_krok','termin_kroku','warianty','doradca','podpis'];
+const defUst=()=>({doradca:'Wiktoria Kot',podpis:'Pozdrawiam serdecznie\nWiktoria Kot',osoby:['Wiktoria Kot','Klient','Bank'],refN:'WIBOR 3M',refV:0,produkty:[],docs:clone(DEFDOCS),tpl:clone(DEFTPL),luzne:[]});
+const fixUst=u=>{const d=defUst();u={...d,...(u||{})};u.docs={...d.docs,...(u.docs||{})};u.tpl={...d.tpl,...(u.tpl||{})};if(!Array.isArray(u.osoby)||!u.osoby.length)u.osoby=d.osoby;if(!Array.isArray(u.produkty))u.produkty=[];if(!Array.isArray(u.luzne))u.luzne=[];return u};
+
+/* ---------- stan ---------- */
+let S={cases:[],ust:defUst()};
+let L={ui:{f:'all',etap:-1},calc:null};
+try{L={...L,...JSON.parse(localStorage.getItem(UKEY)||'{}')}}catch(e){}
+let U=[],DL=null,tt=0,route={v:'dzisiaj'};
+let mode='init',ready=false,note='',col=null;
+const saved={},busy={};let inflight=0,lastOk='',failed=false;
+const C=id=>S.cases.find(c=>c.id===id);
+const active=()=>S.cases.filter(c=>!c.arch);
+const saveUI=()=>{try{localStorage.setItem(UKEY,JSON.stringify(L))}catch(e){}};
+
+/* ---------- zapis: baza (prywatna dla osoby) albo przeglądarka ---------- */
+function status(){
+  const sv=$('#sv');
+  const w=mode==='local'||failed||!ready;
+  sv.className='sv'+(w?' warn':'');
+  sv.innerHTML='<i></i>'+(mode==='init'?'Łączenie…':failed?'Błąd zapisu – zmiany czekają':inflight?'Zapisywanie…':mode==='local'?'Zapis tylko w tej przeglądarce':lastOk?'Zapisano '+lastOk:'Wszystko zapisane');
+}
+function writeDoc(id,obj){
+  const j=obj===null?null:JSON.stringify(obj);
+  inflight++;status();
+  busy[id]=(busy[id]||Promise.resolve()).then(async()=>{
+    if(saved[id]===j||(j===null&&!(id in saved)))return;
+    for(let t=0;t<2;t++){
+      try{
+        if(j===null){await col.doc(id).delete();delete saved[id]}
+        else{await col.doc(id).set(JSON.parse(j));saved[id]=j}
+        failed=false;lastOk=now();return;
+      }catch(e){
+        if(e?.code==='unavailable'&&!t){await new Promise(r=>setTimeout(r,800+Math.random()*800));continue}
+        failed=true;toast(e?.code==='quota_exceeded'?'Brak miejsca w bazie – usuń stare sprawy lub zrób kopię':'Nie udało się zapisać zmian. Spróbuj ponownie za chwilę.');return;
+      }
+    }
+  }).finally(()=>{inflight--;status()});
+}
+let st=0;
+function sync(){clearTimeout(st);st=setTimeout(flush,400);status()}
+function flush(){
+  if(mode==='local'){try{localStorage.setItem(LKEY,JSON.stringify(S));lastOk=now();failed=false}catch(e){failed=true}return status()}
+  if(mode!=='db'||!ready)return;
+  const ids=new Set();
+  for(const c of S.cases){ids.add(c.id);const j=JSON.stringify(c);if(saved[c.id]!==j)writeDoc(c.id,c)}
+  for(const id of Object.keys(saved))if(id!=='ustawienia'&&!ids.has(id))writeDoc(id,null);
+  if(saved.ustawienia!==JSON.stringify(S.ust))writeDoc('ustawienia',S.ust);
+}
+function useLocal(){
+  mode='local';ready=true;
+  try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d){S.cases=d.cases||[];S.ust=fixUst(d.ust)}}catch(e){}
+  status();render();
+}
+async function initStore(){
+  const cl=window.claude;
+  if(!cl?.use)return useLocal();
+  let db=null,id=null;
+  try{const [d,u]=await Promise.all([cl.use('db'),cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
+  if(!db||!id)return useLocal();
+  mode='db';status();
+  try{col=db.collection('data/users/'+id)}catch(e){return useLocal()}
+  const tm=setTimeout(()=>{if(!ready){note='Nie mogę jeszcze połączyć się z zapisanymi danymi. Strona próbuje dalej – nic nie zostało utracone.';render()}},10000);
+  col.onSnapshot(snap=>{
+    const seen=new Set();
+    for(const d of snap.docs){
+      seen.add(d.id);
+      const data=d.data(),j=JSON.stringify(data);
+      if(d.id==='ustawienia'){
+        if(saved.ustawienia===undefined||JSON.stringify(S.ust)===saved.ustawienia){S.ust=fixUst(clone(data));saved.ustawienia=j}
+        continue;
+      }
+      const cur=C(d.id);
+      if(!cur&&saved[d.id]!==undefined)continue; // usunięta lokalnie, czeka na zapis
+      if(cur&&JSON.stringify(cur)!==saved[d.id]&&saved[d.id]!==undefined)continue; // lokalna zmiana czeka na zapis
+      saved[d.id]=j;
+      const v=clone(data);
+      if(cur)Object.assign(S.cases[S.cases.indexOf(cur)],v);else S.cases.push(v);
+    }
+    for(const id of Object.keys(saved))if(id!=='ustawienia'&&!seen.has(id)&&!snap.metadata.fromCache){
+      const cur=C(id);if(cur&&JSON.stringify(cur)===saved[id]){S.cases.splice(S.cases.indexOf(cur),1);delete saved[id]}
+    }
+    if(!snap.metadata.fromCache&&!ready){ready=true;note='';clearTimeout(tm);flush()}
+    status();
+    const ae=document.activeElement;
+    if(!($('#dlg').open)&&!(ae&&ae.closest('#app')&&ae.matches('input,textarea,select')))render();
+  },err=>{
+    clearTimeout(tm);note='Połączenie z zapisanymi danymi zostało przerwane. Odśwież stronę, zanim wprowadzisz kolejne zmiany.';failed=true;status();render();
+  });
+}
+
+function mut(fn,msg){U.push(JSON.stringify(S));if(U.length>40)U.shift();fn();sync();render();if(msg)toast(msg,true)}
+function soft(fn){U.push(JSON.stringify(S));if(U.length>40)U.shift();fn();sync()}
+function undo(){if(!U.length)return;S=JSON.parse(U.pop());sync();render();toast('Cofnięto ostatnią zmianę')}
+function toast(msg,canUndo){
+  const t=$('#toast');t.innerHTML=esc(msg)+(canUndo?' <button data-a="undo">Cofnij</button>':'');t.hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000);
+}
+function log(c,typ,t){c.hist.push({d:TODAY,typ,t})}
+
+/* ---------- obliczenia ---------- */
+const rata=(P,opr,n)=>{const r=opr/1200;return n<=0?0:r?P*r/(1-(1+r)**-n):P/n};
+function calc(o){
+  const n=Math.round((+o.lata||0)*12),r=rata(+o.kwota||0,+o.opr||0,n),ods=r*n-(+o.kwota||0),prow=(+o.kwota||0)*(+o.prow||0)/100,ub=(+o.ubezp||0)*n,jedn=+o.jedn||0;
+  return {n,r,ods,prow,ub,jedn,calk:ods+prow+ub+jedn};
+}
+function simNote(o){
+  if(o.typ==='zmienne')return 'Symulacja – oprocentowanie zmienne, rata i koszt nie są gwarantowane.';
+  if((+o.stale||0)<+o.lata)return 'Rata stała przez '+(+o.stale||0)+' lat; koszt całego okresu to symulacja.';
+  return '';
+}
+function refiOf(c,o){
+  const rf=c.refi;if(!rf||!rf.mies)return null;
+  const old=rata(c.kwota,rf.opr,rf.mies),nw=rata(c.kwota,o.opr,rf.mies),oszcz=old-nw;
+  const koszt=(+rf.koszty||0)+c.kwota*(+o.prow||0)/100+(+o.jedn||0);
+  return {old,nw,oszcz,koszt,zwrot:oszcz>0?Math.ceil(koszt/oszcz):null,netto:oszcz*rf.mies-koszt};
+}
+const popr=p=>p.typ==='zmienne'?Math.round(((+S.ust.refV||0)+(+p.marza||0))*100)/100:+p.opr||0;
+const plabel=p=>(p.bank||'Bez nazwy')+(p.nazwa?' – '+p.nazwa:'');
+const pvar=(p,k)=>({bank:plabel(p),kwota:+k.kwota,lata:+k.lata,opr:popr(p),typ:p.typ,stale:p.typ==='zmienne'?0:+p.stale||0,prow:+p.prow||0,ubezp:+p.ubezp||0,jedn:+p.jedn||0,pid:p.id});
+const overdue=c=>c.krok?.t&&c.krok.termin<TODAY;
+const osoby=()=>S.ust.osoby;
+
+/* ---------- routing ---------- */
+function readRoute(){
+  const h=decodeURIComponent(location.hash.slice(1))||'dzisiaj';
+  if(h.startsWith('sprawa-'))return C(h.slice(7))?{v:'karta',id:h.slice(7)}:{v:'sprawy'};
+  if(h.startsWith('porownywarka'))return {v:'por',id:C(h.slice(13))?h.slice(13):''};
+  if(h==='sprawy')return {v:'sprawy'};
+  if(h==='ustawienia')return {v:'ust'};
+  return {v:'dzisiaj'};
+}
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+
+function render(){
+  route=readRoute();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===route.v||(route.v==='karta'&&a.dataset.r==='sprawy')));
+  const app=$('#app');
+  const top=note?`<div class="note">${esc(note)}</div>`:'';
+  if(!ready){app.innerHTML=top+'<p class="m">Wczytuję Twoje sprawy…</p>';return}
+  app.innerHTML=top+(route.v==='karta'?vKarta(C(route.id)):route.v==='sprawy'?vSprawy():route.v==='por'?vPor():route.v==='ust'?vUst():vToday());
+  if(route.v==='por')updCalc();
+}
+const foot=()=>`<div class="foot">${mode==='db'?'Sprawy i ustawienia zapisują się automatycznie w Twojej prywatnej części tego pulpitu – inne osoby z dostępem do strony ich nie widzą.':(inClaude?'Zmiany zapisują się automatycznie w tej przeglądarce. Po otwarciu pulpitu na claude.ai zapis jest trwały i prywatny.':'Dane zapisują się tylko w tej przeglądarce, na tym urządzeniu – nie trafiają na żaden serwer. Rób regularnie kopię zapasową.')} <a href="#ustawienia">Kopia zapasowa</a></div>`;
+
+/* ---------- ekran: Dzisiaj ---------- */
+function vToday(){
+  const cs=active();
+  const d=new Date(),dl=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+  const first=(S.ust.doradca||'').split(' ')[0];
+  if(!S.cases.length)return `
+  <h1>Dzień dobry${first?', '+esc(first):''}</h1><p class="sub">${esc(dl)}</p>
+  <div class="hero"><h2 style="font-size:26px">Pulpit jest pusty – zacznij w dwóch krokach</h2>
+   <ol><li><b>Wpisz produkty banków</b>, z którymi pracujesz: oprocentowanie lub marżę, prowizję, ubezpieczenie, koszty jednorazowe, maks. LTV. Kalkulator będzie z nich liczył raty i ranking.</li>
+   <li><b>Załóż pierwszą sprawę</b> – listy dokumentów i szablony wiadomości podpowiedzą się same. Wszystko możesz zmienić w Ustawieniach.</li></ol>
+   <div class="qa" style="margin:0"><button class="p" data-a="go" data-h="ustawienia">Ustaw banki i oferty</button><button data-a="new">+ Nowa sprawa</button><button data-a="go" data-h="porownywarka">Kalkulator rat</button></div></div>${foot()}`;
+  const tasks=cs.filter(c=>c.krok?.t&&c.krok.termin<=TODAY).sort((a,b)=>a.krok.termin.localeCompare(b.krok.termin));
+  const meet=cs.flatMap(c=>c.terminy.filter(t=>t.d===TODAY&&t.typ==='spotkanie').map(t=>({t,c}))).sort((a,b)=>(a.t.g||'').localeCompare(b.t.g||''));
+  const nostep=cs.filter(c=>!c.krok?.t);
+  const blocked=cs.filter(c=>c.blokada);
+  const up=cs.flatMap(c=>c.terminy.map(t=>({t,c}))).filter(x=>diff(x.t.d)>=0&&diff(x.t.d)<=14).sort((a,b)=>(a.t.d+(a.t.g||'')).localeCompare(b.t.d+(b.t.g||'')));
+  const od=tasks.filter(overdue).length;
+  const max=Math.max(1,...ETAPY.map((_,i)=>cs.filter(c=>c.etap===i).length));
+  return `
+  <h1>Dzień dobry${first?', '+esc(first):''}</h1>
+  <p class="sub">${esc(dl)} · ${tasks.length+meet.length} do zrobienia dziś${od?`, <b style="color:var(--cl)">${od} po terminie</b>`:''} · ${blocked.length} zablokowane</p>
+  <div class="qa">
+    <button class="p" data-a="new">+ Nowa sprawa</button>
+    <button data-a="go" data-h="porownywarka">Kalkulator rat</button>
+    <button data-a="go" data-h="porownywarka">Porównanie ofert</button>
+    ${S.ust.produkty.length?'':'<button class="g" data-a="go" data-h="ustawienia">Dodaj produkty banków →</button>'}
+  </div>
+  <div class="g2">
+   <div>
+    <section class="pn">
+     <h2>Do zrobienia dziś</h2>
+     ${meet.map(({t,c})=>`<div class="row"><span class="tag tl">${esc(t.g||'dziś')}</span><div class="grow"><b>${esc(t.t)}</b><div class="m">${esc(c.klient)} · ${esc(c.id)}</div></div><button data-a="open" data-id="${esc(c.id)}">Otwórz sprawę</button></div>`).join('')}
+     ${tasks.map(c=>{const o=diff(c.krok.termin);return `<div class="row"><button class="ck" data-a="done" data-id="${esc(c.id)}" aria-label="Oznacz jako zrobione: ${esc(c.krok.t)}">✓</button><div class="grow"><b>${esc(c.krok.t)}</b><div class="m">${esc(c.klient)} · ${esc(c.id)} · ${esc(c.krok.osoba)}</div></div>${o<0?`<span class="tag cl">po terminie ${-o} ${-o===1?'dzień':'dni'}</span>`:'<span class="tag">dziś</span>'}<button data-a="open" data-id="${esc(c.id)}">Otwórz sprawę</button></div>`}).join('')}
+     ${nostep.map(c=>`<div class="row"><span class="tag am">brak kroku</span><div class="grow"><b>Ustal następny krok</b><div class="m">${esc(c.klient)} · ${esc(c.id)}</div></div><button data-a="open" data-id="${esc(c.id)}">Otwórz sprawę</button></div>`).join('')}
+     ${tasks.length+meet.length+nostep.length?'':'<p class="empty">Na dziś wszystko zrobione.</p>'}
+    </section>
+    <section class="pn">
+     <h2>Sprawy zablokowane</h2>
+     ${blocked.map(c=>`<div class="row"><span class="tag ${c.czeka==='bank'?'am':'cl'}">${c.czeka==='bank'?'czeka na bank':c.czeka==='klient'?'czeka na klienta':'blokada'}</span><div class="grow"><b>${esc(c.blokada)}</b><div class="m">${esc(c.klient)} · ${esc(c.id)} · ${esc(ETAPY[c.etap])}</div></div><button data-a="open" data-id="${esc(c.id)}">Otwórz sprawę</button></div>`).join('')||'<p class="empty">Żadna sprawa nie jest zablokowana.</p>'}
+    </section>
+   </div>
+   <div>
+    <section class="pn">
+     <h2>Etapy spraw</h2>
+     <div class="pipe">${ETAPY.map((e,i)=>{const n=cs.filter(c=>c.etap===i).length;return `<button data-a="stage" data-i="${i}"><span><i class="nr">${i+1}</i>${e}</span><b>${n}</b><span class="bar"><span style="width:${n/max*100}%"></span></span></button>`}).join('')}</div>
+    </section>
+    <section class="pn">
+     <h2>Nadchodzące terminy</h2>
+     ${up.map(({t,c})=>`<div class="row"><div style="width:76px"><b>${esc(fd(t.d))}</b><div class="m">${esc(t.g||'')}</div></div><div class="grow"><a href="#sprawa-${esc(c.id)}">${esc(t.t)}</a><div class="m">${esc(c.klient)} · ${t.typ==='spotkanie'?'spotkanie':t.typ==='oferta'?'ważność oferty':'dokumenty'}</div></div></div>`).join('')||'<p class="empty">Brak terminów w ciągu 14 dni.</p>'}
+    </section>
+   </div>
+  </div>
+  ${foot()}`;
+}
+
+/* ---------- ekran: Sprawy ---------- */
+const FILTRY=[['all','Aktywne'],['klient','Czeka na klienta'],['bank','Czeka na bank'],['po','Po terminie'],['blok','Zablokowane'],['zak','Zakończone']];
+const pass=(c,f)=>f==='zak'?!!c.arch:!c.arch&&(f==='all'||(f==='po'?overdue(c):f==='blok'?!!c.blokada:c.czeka===f));
+function vSprawy(){
+  const {f,etap}=L.ui;
+  const LS=S.cases.filter(c=>pass(c,f)&&(etap<0||c.etap===etap)).sort((a,b)=>(a.krok?.termin||'9').localeCompare(b.krok?.termin||'9'));
+  const cnt=k=>S.cases.filter(c=>pass(c,k)).length;
+  return `
+  <div class="hdr"><div><h1>Sprawy</h1><p class="sub">${LS.length} na liście · ${active().length} aktywnych</p></div><button class="p" data-a="new">+ Nowa sprawa</button></div>
+  <div class="chips">${FILTRY.map(([k,l])=>`<button class="${f===k?'on':''}" data-a="filt" data-f="${k}">${l} · ${cnt(k)}</button>`).join('')}</div>
+  <div class="chips"><button class="${etap<0?'on':''}" data-a="etapf" data-i="-1">Każdy etap</button>${ETAPY.map((e,i)=>`<button class="${etap===i?'on':''}" data-a="etapf" data-i="${i}">${e}</button>`).join('')}</div>
+  <section class="pn">
+   ${LS.length?`<table class="stack" id="tbl"><thead><tr><th>Klient</th><th>Cel i kwota</th><th>Etap</th><th>Następny krok</th><th>Status</th></tr></thead>
+   <tbody>${LS.map(c=>`<tr data-a="open" data-id="${esc(c.id)}" tabindex="0"><td><b>${esc(c.klient)}</b><div class="m">${esc(c.id)}</div></td><td>${c.cel==='zakup'?'Zakup':'Refinansowanie'}<div class="m">${zl(c.kwota)}</div></td><td>${esc(ETAPY[c.etap])}</td><td>${c.krok?.t?esc(c.krok.t)+`<div class="m" style="${overdue(c)?'color:var(--cl);font-weight:600':''}">${esc(fd(c.krok.termin))} · ${esc(c.krok.osoba)}</div>`:'<span class="tag am">brak kroku</span>'}</td><td>${c.arch?'<span class="tag">zakończona</span>':c.czeka==='klient'?'<span class="tag cl">czeka na klienta</span>':c.czeka==='bank'?'<span class="tag am">czeka na bank</span>':'<span class="tag tl">w toku</span>'}</td></tr>`).join('')}</tbody></table>`
+   :`<p class="empty">${S.cases.length?'Brak spraw dla tego filtra.':'Nie ma jeszcze żadnej sprawy. Kliknij „Nowa sprawa”, żeby dodać pierwszego klienta.'}</p>`}
+  </section>${foot()}`;
+}
+
+/* ---------- ekran: Karta klienta ---------- */
+function vKarta(c){
+  const brak=c.docs.filter(d=>d.s==='brak'),chk=c.docs.filter(d=>d.s==='do sprawdzenia');
+  const ok=c.docs.filter(d=>d.s==='otrzymany').length;
+  const os=osoby().includes(c.krok?.osoba)||!c.krok?.osoba?osoby():[...osoby(),c.krok.osoba];
+  return `
+  <p class="m" style="margin:0 0 6px"><a href="#sprawy">← Sprawy</a></p>
+  <div class="hdr">
+   <div><h1>${esc(c.klient)}</h1><p class="sub" style="margin:0">${esc(c.id)} · ${c.cel==='zakup'?'zakup nieruchomości':'refinansowanie'} · ${zl(c.kwota)}${c.email?' · '+esc(c.email):''}${c.tel?' · tel. '+esc(c.tel):''}${c.arch?' · <b>sprawa zakończona</b>':''}</p></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+    <label style="min-width:190px">Status
+     <select id="k-czeka" data-c="czeka"><option value="">W toku</option><option value="klient" ${c.czeka==='klient'?'selected':''}>Czeka na klienta</option><option value="bank" ${c.czeka==='bank'?'selected':''}>Czeka na bank</option></select></label>
+    <button data-a="msg" data-id="${esc(c.id)}" data-t="dok">Wiadomość do klienta</button>
+    <button class="p" data-a="go" data-h="porownywarka-${esc(c.id)}">Kalkulator i porównanie</button>
+   </div>
+  </div>
+  <div class="steps">${ETAPY.map((e,i)=>`<button class="${i===c.etap?'on':i<c.etap?'d':''}" data-a="etap" data-i="${i}"><i class="nr">${i+1}</i>${e}</button>`).join('')}</div>
+
+  <section class="pn hot" style="margin-top:14px">
+   <h2>Następny krok</h2>
+   <div class="fg" style="grid-template-columns:minmax(0,2.4fr) repeat(auto-fit,minmax(min(100%,150px),1fr))">
+    <label>Zadanie<input id="k-krok" data-c="krok.t" value="${esc(c.krok?.t||'')}" placeholder="Np. Zadzwonić do banku w sprawie operatu"></label>
+    <label>Termin<input id="k-termin" type="date" data-c="krok.termin" value="${esc(c.krok?.termin||TODAY)}"></label>
+    <label>Odpowiada<select id="k-osoba" data-c="krok.osoba">${os.map(o=>`<option ${c.krok?.osoba===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
+    <div style="display:flex;align-items:end"><button class="p" data-a="done" data-id="${esc(c.id)}" style="width:100%" ${c.krok?.t?'':'disabled'}>Zrobione ✓</button></div>
+   </div>
+   ${c.blokada?`<div class="call cl"><div class="grow"><b>Blokada:</b> ${esc(c.blokada)}</div><button class="g" data-a="unblock">Usuń blokadę</button></div>`:`<div class="call"><div class="grow m">Brak blokady.</div><button class="g" data-a="block">Dodaj blokadę</button></div>`}
+   ${brak.length?`<div class="call"><div class="grow">Brakuje: <b>${brak.map(d=>esc(d.n)).join(', ')}</b></div><button class="p" data-a="msg" data-id="${esc(c.id)}" data-t="dok">Przygotuj wiadomość do klienta</button></div>`:''}
+  </section>
+
+  <div class="g3">
+   <section class="pn">
+    <h2>Dane i cel</h2>
+    <div class="fg">
+     <label style="grid-column:1/-1">Klient<input id="k-klient" data-c="klient" value="${esc(c.klient)}"></label>
+     <label>E-mail<input id="k-email" type="email" data-c="email" value="${esc(c.email||'')}"></label>
+     <label>Telefon<input id="k-tel" type="tel" data-c="tel" value="${esc(c.tel||'')}"></label>
+     <label>Cel<select id="k-cel" data-c="cel"><option value="zakup">Zakup</option><option value="refinansowanie" ${c.cel==='refinansowanie'?'selected':''}>Refinansowanie</option></select></label>
+     <label>${c.cel==='zakup'?'Kwota kredytu':'Saldo do spłaty'} (zł)<input id="k-kwota" type="number" inputmode="numeric" data-c="kwota" value="${+c.kwota||''}"></label>
+     <label>Wartość nieruchomości (zł)<input id="k-wartosc" type="number" inputmode="numeric" data-c="wartosc" value="${+c.wartosc||''}"></label>
+     <label>Okres (lata)<input id="k-lata" type="number" data-c="lata" value="${+c.lata||''}"></label>
+     <label>Dochód netto / mies. (zł)<input id="k-dochod" type="number" inputmode="numeric" data-c="dochod" value="${+c.dochod||''}"></label>
+     <label>Inne zobowiązania / mies. (zł)<input id="k-zobow" type="number" inputmode="numeric" data-c="zobow" value="${+c.zobow||''}"></label>
+     ${c.cel==='refinansowanie'?`
+     <label>Obecne oprocentowanie (%)<input id="k-ropr" type="number" step="0.01" data-c="refi.opr" value="${c.refi?.opr||''}"></label>
+     <label>Pozostało rat (mies.)<input id="k-rmies" type="number" data-c="refi.mies" value="${c.refi?.mies||''}"></label>
+     <label>Koszty zmiany (zł)<input id="k-rkoszt" type="number" data-c="refi.koszty" value="${c.refi?.koszty||''}"></label>`:''}
+    </div>
+    <div class="kv" id="derived">${derived(c)}</div>
+   </section>
+
+   <section class="pn">
+    <h2>Dokumenty <span class="m" style="font-weight:500">· ${ok}/${c.docs.length} otrzymane${chk.length?`, ${chk.length} do sprawdzenia`:''}</span></h2>
+    ${c.docs.map(d=>`<div class="row"><div class="grow">${esc(d.n)}</div><div class="seg" role="group" aria-label="Status: ${esc(d.n)}">${DOCST.map(([v,l,k])=>`<button class="${d.s===v?'on '+k:''}" aria-pressed="${d.s===v}" data-a="doc" data-d="${esc(d.id)}" data-v="${v}">${l}</button>`).join('')}</div><button class="g" data-a="deldoc" data-d="${esc(d.id)}" aria-label="Usuń dokument z listy">✕</button></div>`).join('')||'<p class="empty">Brak wymaganych dokumentów.</p>'}
+    <form class="row" data-form="adddoc"><input id="k-newdoc" class="grow" placeholder="Dodaj wymagany dokument" aria-label="Nowy dokument"><button>Dodaj</button></form>
+   </section>
+
+   <section class="pn">
+    <h2>Oferty</h2>
+    ${c.oferty.length?offerMini(c):'<p class="empty">Brak zapisanych wariantów. Policz je w kalkulatorze przy kliencie.</p>'}
+    <button class="p mt" data-a="go" data-h="porownywarka-${esc(c.id)}">${c.oferty.length?'Porównaj i dodaj warianty':'Otwórz kalkulator'}</button>
+   </section>
+
+   <section class="pn">
+    <h2>Notatki i historia</h2>
+    <form data-form="note" style="display:grid;gap:8px">
+     <select id="k-ntyp" aria-label="Rodzaj wpisu"><option value="spotkanie">Ustalenia ze spotkania</option><option value="bank">Kontakt z bankiem</option><option value="kontakt">Kontakt z klientem</option><option value="notatka">Notatka</option></select>
+     <textarea id="k-note" style="min-height:90px" placeholder="Co ustalono?"></textarea>
+     <div><button class="p">Dodaj wpis</button> <button type="button" class="g" data-a="msg" data-id="${esc(c.id)}" data-t="pods">Podsumowanie spotkania dla klienta</button></div>
+    </form>
+    <ul class="hist mt">${c.hist.slice().reverse().map(h=>`<li><span class="tag">${esc(h.typ)}</span> <span class="m">${esc(fd(h.d))}</span><div>${esc(h.t)}</div></li>`).join('')}</ul>
+   </section>
+  </div>
+  <section class="pn">
+   <h2>Terminy w sprawie</h2>
+   ${c.terminy.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(t=>`<div class="row"><b style="width:90px">${esc(fd(t.d))}</b><span class="m" style="width:50px">${esc(t.g||'')}</span><div class="grow">${esc(t.t)}</div><button class="g" data-a="deltermin" data-t="${esc(t.id)}">Usuń</button></div>`).join('')||'<p class="empty">Brak terminów.</p>'}
+   <form class="fg mt" data-form="termin">
+    <label>Data<input id="k-tdata" type="date" value="${TODAY}"></label>
+    <label>Godzina<input id="k-tgodz" type="time"></label>
+    <label>Rodzaj<select id="k-ttyp"><option value="spotkanie">Spotkanie</option><option value="oferta">Ważność oferty</option><option value="dokumenty">Przekazanie dokumentów</option></select></label>
+    <label style="grid-column:span 2">Opis<input id="k-topis" placeholder="Np. Spotkanie w biurze"></label>
+    <div style="display:flex;align-items:end"><button style="width:100%">Dodaj termin</button></div>
+   </form>
+  </section>
+  <div class="qa"><button data-a="arch">${c.arch?'Przywróć sprawę do aktywnych':'Zakończ sprawę'}</button><button class="g" style="color:var(--cl)" data-a="delcase">Usuń sprawę</button></div>
+  ${foot()}`;
+}
+function derived(c){
+  const P=S.ust.produkty;
+  const best=c.oferty.length?Math.min(...c.oferty.map(o=>+o.opr)):P.length?Math.min(...P.map(popr)):null;
+  const r=best!=null&&c.kwota&&c.lata?rata(c.kwota,best,c.lata*12):0;
+  const ltv=c.wartosc?c.kwota/c.wartosc*100:0;
+  const dsti=c.dochod&&r?(r+(+c.zobow||0))/c.dochod*100:0;
+  return `<div><span class="m">LTV</span><b style="${ltv>80?'color:var(--cl)':''}">${ltv?pc(Math.round(ltv*10)/10):'—'}</b></div>
+   <div><span class="m">${best!=null?'Rata przy '+pc(best):'Rata'}</span><b>${r?zl(r):best==null?'dodaj produkty':'—'}</b></div>
+   <div><span class="m">Raty / dochód</span><b style="${dsti>50?'color:var(--cl)':''}">${dsti?pc(Math.round(dsti)):c.dochod?'—':'uzupełnij dochód'}</b></div>`;
+}
+function offerMini(c){
+  const R=c.oferty.map(o=>({o,x:calc(o)}));const mx=Math.max(...R.map(r=>r.x.r),1),mn=Math.min(...R.map(r=>r.x.r));
+  return R.map(({o,x})=>`<div class="mb ${x.r===mn&&R.length>1?'best':''}"><span><b>${esc(o.bank)}</b> · ${pc(o.opr)} ${o.typ==='stale'?'stałe '+o.stale+' l.':'zmienne'}</span><strong>${zl(x.r)}</strong><span class="b"><span style="width:${x.r/mx*100}%"></span></span></div>`).join('');
+}
+
+/* ---------- ekran: Porównywarka + kalkulator ---------- */
+function initCalc(id){
+  if(L.calc&&L.calc.cid===id)return;
+  const c=id?C(id):null;
+  L.calc={cid:id,pid:'',kwota:c?.kwota||400000,lata:c?(c.cel==='refinansowanie'&&c.refi?.mies?Math.round(c.refi.mies/12):(c.lata||30)):30,opr:L.calc?.opr||7,typ:'stale',stale:5,prow:0,ubezp:0,jedn:0,bank:''};
+  const P=S.ust.produkty;if(P.length){const b=P.slice().sort((a,b)=>popr(a)-popr(b))[0];Object.assign(L.calc,pvar(b,L.calc),{bank:plabel(b),pid:b.id})}
+}
+const vars=()=>L.calc.cid?(C(L.calc.cid)?.oferty||[]):S.ust.luzne;
+const FLD=[['kwota','Kwota kredytu (zł)',50000,3000000,5000],['lata','Okres (lata)',5,35,1],['opr','Oprocentowanie (%)',1,15,0.05],['prow','Prowizja (%)',0,6,0.1],['ubezp','Ubezpieczenia / opłaty mies. (zł)',0,600,5],['jedn','Koszty jednorazowe (zł)',0,30000,100]];
+function vPor(){
+  initCalc(route.id);
+  const k=L.calc,c=k.cid?C(k.cid):null,P=S.ust.produkty;
+  return `
+  <div class="hdr">
+   <div><h1>${c?'Kalkulator · '+esc(c.klient):'Kalkulator i porównywarka'}</h1>
+   <p class="sub" style="margin:0">${c?`<a href="#sprawa-${esc(c.id)}">← Wróć do karty ${esc(c.id)}</a> · kwota i okres z karty klienta`:'Bez przypisanej sprawy – wybierz klienta, by zapisać warianty w jego karcie.'}</p></div>
+   <label style="min-width:240px">Sprawa<select id="p-case"><option value="">Bez klienta</option>${active().map(x=>`<option value="${esc(x.id)}" ${x.id===k.cid?'selected':''}>${esc(x.klient)} · ${esc(x.id)}</option>`).join('')}</select></label>
+  </div>
+  <div class="g2" style="margin-top:18px">
+   <section class="pn">
+    <h2>Parametry</h2>
+    <div style="display:grid;gap:10px">
+     <label>Produkt banku<select id="p-prod"><option value="">Własne parametry</option>${P.map(p=>`<option value="${esc(p.id)}" ${k.pid===p.id?'selected':''}>${esc(plabel(p))} · ${pc(popr(p))}</option>`).join('')}</select></label>
+     ${P.length?'':'<p class="m" style="margin:0">Wpisz swoje produkty w <a href="#ustawienia">Ustawieniach</a>, a pojawią się tutaj i w rankingu.</p>'}
+     ${FLD.map(([f,l,mi,ma,stp])=>`<div class="sl"><label>${l}<input type="range" id="p-${f}-r" data-k="${f}" min="${mi}" max="${ma}" step="${stp}" value="${k[f]}"></label><input type="number" id="p-${f}" data-k="${f}" step="${stp}" value="${k[f]}" aria-label="${l}"></div>`).join('')}
+     <div class="fg">
+      <label>Oprocentowanie<select id="p-typ" data-k="typ"><option value="stale">Okresowo stałe</option><option value="zmienne" ${k.typ==='zmienne'?'selected':''}>Zmienne</option></select></label>
+      <label>Okres stałej stopy (lata)<input type="number" id="p-stale" data-k="stale" min="0" max="35" value="${k.stale}" ${k.typ==='zmienne'?'disabled':''}></label>
+      <label>Nazwa wariantu<input id="p-bank" data-k="bank" value="${esc(k.bank)}" placeholder="Np. Bank X – stała 5 lat"></label>
+     </div>
+    </div>
+   </section>
+   <section class="pn hot" id="out" aria-live="polite"></section>
+  </div>
+  ${P.length?`<section class="pn"><h2>Ranking Twoich produktów dla tej kwoty i okresu</h2><div id="rank"></div></section>`:''}
+  <section class="pn">
+   <div class="hdr"><h2 style="margin:0">Porównanie zapisanych wariantów</h2><button class="p" data-a="pdf" ${vars().length?'':'disabled'}>Eksportuj podsumowanie do PDF</button></div>
+   <div id="cmp" class="mt"></div>
+  </section>
+  ${c&&c.cel==='refinansowanie'?`<section class="pn"><h2>Refinansowanie – czy zmiana się zwróci</h2>
+   <div class="fg"><label>Obecne oprocentowanie (%)<input id="r-opr" type="number" step="0.01" data-r="opr" value="${c.refi?.opr||''}"></label><label>Pozostało rat (mies.)<input id="r-mies" type="number" data-r="mies" value="${c.refi?.mies||''}"></label><label>Koszty zmiany: wycena, opłaty, wcześniejsza spłata (zł)<input id="r-koszty" type="number" data-r="koszty" value="${c.refi?.koszty||''}"></label></div>
+   <div id="refi" class="mt"></div></section>`:''}
+  ${foot()}`;
+}
+function updCalc(){
+  const k=L.calc,x=calc(k),sn=simNote(k),c=k.cid?C(k.cid):null;
+  const out=$('#out');if(!out)return;
+  const full=vars().length>=4;
+  out.innerHTML=`<h2>Rata miesięczna</h2><div class="big">${zl(x.r)}</div>
+   <div class="m">${k.typ==='stale'?'stałe przez '+k.stale+' lat':'oprocentowanie zmienne'} · ${x.n} rat · ${pc(k.opr)}</div>
+   ${sn?`<div class="sim">${esc(sn)}</div>`:''}
+   <div class="kv"><div><span class="m">Odsetki łącznie</span><b>${zl(x.ods)}</b></div><div><span class="m">Prowizja</span><b>${zl(x.prow)}</b></div><div><span class="m">Ubezp. i opłaty</span><b>${zl(x.ub)}</b></div><div><span class="m">Jednorazowe</span><b>${zl(x.jedn)}</b></div><div><span class="m">Koszt całkowity</span><b>${zl(x.calk)}</b></div></div>
+   <button class="p mt" data-a="savevar" style="width:100%" ${full?'disabled':''}>${full?'Maks. 4 warianty – usuń jeden':'Zapisz jako wariant'+(c?' w karcie klienta':'')}</button>`;
+  const rk=$('#rank');
+  if(rk){
+    const ltv=c?.wartosc?k.kwota/c.wartosc*100:0;
+    const R=S.ust.produkty.map(p=>{const o=pvar(p,k);return {p,o,x:calc(o),zly:ltv&&p.ltv&&ltv>p.ltv,exp:p.wazne&&p.wazne<TODAY}}).sort((a,b)=>a.x.r-b.x.r);
+    const mn=Math.min(...R.map(r=>r.x.calk));
+    rk.innerHTML=`<table class="stack"><thead><tr><th>Produkt</th><th>Oprocentowanie</th><th>Rata</th><th>Koszt całkowity</th><th>Uwagi</th><th></th></tr></thead><tbody>${R.map(({p,o,x,zly,exp})=>`<tr style="cursor:default"><td><b>${esc(plabel(p))}</b></td><td>${pc(o.opr)} ${p.typ==='zmienne'?'zmienne':'stałe '+(+p.stale||0)+' l.'}</td><td><b>${zl(x.r)}</b></td><td style="${x.calk===mn?'color:var(--teal);font-weight:700':''}">${zl(x.calk)}</td><td>${zly?`<span class="tag cl">LTV ${pc(Math.round(ltv))} > ${pc(p.ltv)}</span> `:''}${exp?'<span class="tag am">oferta wygasła</span> ':''}${p.typ==='zmienne'?'<span class="tag am">symulacja</span> ':''}${esc(p.uwagi||'')}</td><td><button class="g" data-a="useprod" data-p="${esc(p.id)}">Wczytaj</button></td></tr>`).join('')}</tbody></table>
+     <p class="m">Posortowane od najniższej raty. Kolorem oznaczony najniższy koszt całkowity.${S.ust.produkty.some(p=>p.typ==='zmienne')?' Zmienne liczone jako '+esc(S.ust.refN)+' '+pc(S.ust.refV)+' + marża.':''}</p>`;
+  }
+  const V=vars(),cmp=$('#cmp');
+  if(!V.length){cmp.innerHTML='<p class="empty">Zapisz dwa lub trzy warianty, żeby je porównać.</p>'}
+  else{
+    const R=V.map(o=>({o,x:calc(o)}));
+    const met=[['Rata','r'],['Odsetki','ods'],['Prowizja','prow'],['Koszt całkowity','calk']];
+    cmp.innerHTML=`<div class="vg">${R.map(({o,x})=>`<div class="vc"><div style="display:flex;justify-content:space-between;gap:6px;align-items:start"><b>${esc(o.bank||'Wariant')}</b><button class="g" data-a="delvar" data-v="${esc(o.id)}" style="min-height:32px;padding:0 4px">Usuń</button></div>
+      <div class="m">${pc(o.opr)} · ${o.typ==='stale'?'stałe '+o.stale+' lat':'zmienne'} · ${o.lata} lat · ${zl(o.kwota)}</div>
+      ${met.map(([l,f])=>{const vals=R.map(r=>r.x[f]),mx=Math.max(...vals,1),mn=Math.min(...vals);return `<div class="mb ${x[f]===mn&&R.length>1?'best':''}"><span>${l}</span><strong>${zl(x[f])}</strong><span class="b"><span style="width:${x[f]/mx*100}%"></span></span></div>`}).join('')}
+      <div class="mb"><span>Okres stałej stopy</span><strong>${o.typ==='stale'?o.stale+' lat':'brak'}</strong></div>
+      ${simNote(o)?`<div class="sim">${esc(simNote(o))}</div>`:''}
+      <button class="g mt" data-a="loadvar" data-v="${esc(o.id)}">Wczytaj do kalkulatora</button></div>`).join('')}</div>
+      <p class="m mt">Najniższa wartość w każdym wierszu jest oznaczona kolorem. Wyliczenia orientacyjne, bez RRSO.</p>`;
+  }
+  const rf=$('#refi');
+  if(rf&&c){
+    const rows=[...V,{...k,id:'_',bank:'Bieżące parametry kalkulatora'}].map(o=>({o,r:refiOf(c,o)})).filter(x=>x.r);
+    rf.innerHTML=rows.length?`<div class="vg">${rows.map(({o,r})=>`<div class="vc"><b>${esc(o.bank||'Wariant')}</b><div class="m">${pc(o.opr)} zamiast ${pc(c.refi.opr)}</div>
+      <div class="mb"><span>Rata teraz → po zmianie</span><strong>${zl(r.old)} → ${zl(r.nw)}</strong></div>
+      <div class="mb ${r.oszcz>0?'best':''}"><span>Oszczędność miesięcznie</span><strong>${zl(r.oszcz)}</strong></div>
+      <div class="mb"><span>Koszt zmiany (z prowizją)</span><strong>${zl(r.koszt)}</strong></div>
+      <div class="mb ${r.zwrot?'best':''}"><span>Zwrot kosztów po</span><strong>${r.zwrot?r.zwrot+' mies.':'nie zwraca się'}</strong></div>
+      <div class="mb"><span>Bilans do końca spłaty</span><strong>${zl(r.netto)}</strong></div>
+      ${o.typ==='zmienne'?'<div class="sim">Symulacja przy niezmiennym oprocentowaniu.</div>':''}</div>`).join('')}</div>`:'<p class="empty">Uzupełnij obecne oprocentowanie i liczbę pozostałych rat.</p>';
+  }
+}
+
+/* ---------- ekran: Ustawienia ---------- */
+function prodCard(p){
+  const z=p.typ==='zmienne';
+  return `<div class="pc" data-pid="${esc(p.id)}">
+   <div class="fg">
+    <label>Bank<input id="u-${esc(p.id)}-bank" data-p="${esc(p.id)}" data-pf="bank" value="${esc(p.bank||'')}" placeholder="Nazwa banku"></label>
+    <label>Produkt<input id="u-${esc(p.id)}-nazwa" data-p="${esc(p.id)}" data-pf="nazwa" value="${esc(p.nazwa||'')}" placeholder="Np. stała 5 lat"></label>
+    <label>Oprocentowanie<select id="u-${esc(p.id)}-typ" data-p="${esc(p.id)}" data-pf="typ"><option value="stale">Okresowo stałe</option><option value="zmienne" ${z?'selected':''}>Zmienne</option></select></label>
+    ${z?`<label>Marża (%)<input id="u-${esc(p.id)}-marza" type="number" step="0.01" data-p="${esc(p.id)}" data-pf="marza" data-kind="num" value="${p.marza??''}"></label>`
+      :`<label>Oprocentowanie (%)<input id="u-${esc(p.id)}-opr" type="number" step="0.01" data-p="${esc(p.id)}" data-pf="opr" data-kind="num" value="${p.opr??''}"></label>
+        <label>Stałe przez (lata)<input id="u-${esc(p.id)}-stale" type="number" data-p="${esc(p.id)}" data-pf="stale" data-kind="num" value="${p.stale??''}"></label>`}
+    <label>Prowizja (%)<input id="u-${esc(p.id)}-prow" type="number" step="0.01" data-p="${esc(p.id)}" data-pf="prow" data-kind="num" value="${p.prow??''}"></label>
+    <label>Ubezp. / opłaty mies. (zł)<input id="u-${esc(p.id)}-ubezp" type="number" data-p="${esc(p.id)}" data-pf="ubezp" data-kind="num" value="${p.ubezp??''}"></label>
+    <label>Koszty jednorazowe (zł)<input id="u-${esc(p.id)}-jedn" type="number" data-p="${esc(p.id)}" data-pf="jedn" data-kind="num" value="${p.jedn??''}"></label>
+    <label>Maks. LTV (%)<input id="u-${esc(p.id)}-ltv" type="number" data-p="${esc(p.id)}" data-pf="ltv" data-kind="num" value="${p.ltv??''}"></label>
+    <label>Oferta ważna do<input id="u-${esc(p.id)}-wazne" type="date" data-p="${esc(p.id)}" data-pf="wazne" value="${esc(p.wazne||'')}"></label>
+    <label style="grid-column:1/-1">Uwagi (np. warunki: konto, wpływ wynagrodzenia)<input id="u-${esc(p.id)}-uwagi" data-p="${esc(p.id)}" data-pf="uwagi" value="${esc(p.uwagi||'')}"></label>
+   </div>
+   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><span class="m">${z?'Liczone: '+esc(S.ust.refN)+' '+pc(S.ust.refV)+' + marża = <b>'+pc(popr(p))+'</b>':''}${p.wazne&&p.wazne<TODAY?' <span class="tag am">oferta wygasła</span>':''}</span>
+   <span><button class="g" data-a="dupprod" data-p="${esc(p.id)}">Duplikuj</button><button class="g" style="color:var(--cl)" data-a="delprod" data-p="${esc(p.id)}">Usuń</button></span></div>
+  </div>`;
+}
+function vUst(){
+  const u=S.ust;
+  return `
+  <h1>Ustawienia</h1>
+  <p class="sub">Tu wpisujesz własne dane: produkty banków, listy dokumentów i szablony wiadomości. Wszystko zapisuje się samo.</p>
+  <section class="pn">
+   <div class="hdr"><h2 style="margin:0">Produkty banków</h2><button class="p" data-a="addprod">+ Dodaj produkt</button></div>
+   <div class="fg mt" style="max-width:520px"><label>Stawka referencyjna (nazwa)<input id="u-refN" data-u="refN" value="${esc(u.refN)}"></label><label>Wartość (%)<input id="u-refV" type="number" step="0.01" data-u="refV" data-kind="num" value="${u.refV||''}" placeholder="np. 4,2"></label></div>
+   <p class="m">Dla produktów zmiennych wpisz tylko marżę – po zmianie stawki referencyjnej wszystkie zmienne oferty przeliczą się same.</p>
+   <div style="display:grid;gap:12px" class="mt">${u.produkty.map(prodCard).join('')||'<p class="empty">Nie ma jeszcze produktów. Dodaj pierwszy – pojawi się w kalkulatorze i w rankingu ofert.</p>'}</div>
+  </section>
+  <div class="g3">
+   <section class="pn"><h2>Ty i Twój zespół</h2>
+    <div style="display:grid;gap:10px">
+     <label>Imię i nazwisko doradcy<input id="u-doradca" data-u="doradca" value="${esc(u.doradca)}"></label>
+     <label>Podpis w wiadomościach<textarea id="u-podpis" data-u="podpis" style="min-height:80px">${esc(u.podpis)}</textarea></label>
+     <label>Kto może odpowiadać za krok (oddziel przecinkami)<input id="u-osoby" data-u="osoby" data-kind="csv" value="${esc(u.osoby.join(', '))}"></label>
+    </div></section>
+   <section class="pn"><h2>Wymagane dokumenty</h2>
+    <p class="m" style="margin-top:0">Jeden dokument w linii. Lista trafia do każdej nowej sprawy.</p>
+    <div style="display:grid;gap:10px">
+     <label>Zakup<textarea id="u-dz" data-u="docs.zakup" data-kind="lines" style="min-height:150px">${esc(u.docs.zakup.join('\n'))}</textarea></label>
+     <label>Refinansowanie<textarea id="u-dr" data-u="docs.refinansowanie" data-kind="lines" style="min-height:150px">${esc(u.docs.refinansowanie.join('\n'))}</textarea></label>
+    </div></section>
+  </div>
+  <section class="pn"><h2>Szablony wiadomości</h2>
+   <p class="ph">Pola do wstawienia: ${PH.map(p=>'<code>{'+p+'}</code>').join(' ')}</p>
+   <div class="g3">${Object.entries(u.tpl).map(([k,t])=>`<div style="display:grid;gap:8px"><h3>${esc(t.n)}</h3>
+     <label>Temat<input id="u-t-${k}-s" data-u="tpl.${k}.s" value="${esc(t.s)}"></label>
+     <label>Treść<textarea id="u-t-${k}-b" data-u="tpl.${k}.b">${esc(t.b)}</textarea></label>
+     <div><button class="g" data-a="deftpl" data-t="${k}">Przywróć domyślny</button></div></div>`).join('')}</div>
+  </section>
+  <section class="pn"><h2>Kopia zapasowa</h2>
+   <p class="m" style="margin-top:0">Pobierz plik ze wszystkimi sprawami i ustawieniami. Możesz go potem wczytać, np. na innym koncie.</p>
+   <div class="qa" style="margin:0"><button data-a="backup">Pobierz kopię (JSON)</button><label class="m" style="display:inline-grid">Wczytaj kopię<input id="u-import" type="file" accept=".json,application/json"></label><button class="g" style="color:var(--cl)" data-a="wipe">Usuń wszystkie dane</button></div>
+  </section>
+  ${foot()}`;
+}
+
+/* ---------- wiadomości ---------- */
+function fill(str,c){
+  const brak=c.docs.filter(d=>d.s==='brak').map(d=>'– '+d.n).join('\n')||'– (wszystkie dokumenty są już u mnie)';
+  const war=c.oferty.map(o=>{const x=calc(o);return `– ${o.bank}: ${pc(o.opr)} ${o.typ==='stale'?'stałe przez '+o.stale+' lat':'zmienne'}, rata ok. ${zl(x.r)}`}).join('\n')||'– warianty przygotuję po otrzymaniu dokumentów';
+  const V={klient:c.klient,cel:c.cel==='zakup'?'zakup nieruchomości':'refinansowanie obecnego kredytu',kwota:zl(c.kwota),okres:String(c.lata||''),brakujace_dokumenty:brak,termin:fdl(day(3)),nastepny_krok:c.krok?.t||'kolejny krok w sprawie kredytu',termin_kroku:c.krok?.termin?fdl(c.krok.termin):fdl(day(3)),warianty:war,doradca:S.ust.doradca,podpis:S.ust.podpis};
+  return String(str||'').replace(/\{(\w+)\}/g,(m,k)=>k in V?V[k]:m);
+}
+function openMsg(id,t){
+  const c=C(id),T=S.ust.tpl[t]||S.ust.tpl.dok;
+  $('#dlgb').innerHTML=`<h2 style="margin:0">Wiadomość do klienta</h2>
+   <div class="fg"><label>Szablon<select id="m-tpl" data-id="${esc(id)}">${Object.entries(S.ust.tpl).map(([k,x])=>`<option value="${k}" ${k===t?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>Do<input id="m-to" value="${esc(c.email||'')}"></label></div>
+   <label>Temat<input id="m-sub" value="${esc(fill(T.s,c))}"></label>
+   <label>Treść – sprawdź przed wysłaniem<textarea id="m-body">${esc(fill(T.b,c))}</textarea></label>
+   <p class="m" style="margin:0">Pulpit niczego nie wysyła sam. Skopiuj treść do swojej poczty, wyślij, a potem oznacz jako wysłaną – trafi do historii sprawy. Szablony zmienisz w Ustawieniach.</p>
+   <div class="acts"><button data-a="close">Anuluj</button><button data-a="copy">Kopiuj treść</button><button class="p" data-a="sent" data-id="${esc(id)}">Oznacz jako wysłaną</button></div>`;
+  $('#dlg').showModal();
+}
+function dialog(html){$('#dlgb').innerHTML=html;$('#dlg').showModal()}
+
+/* ---------- PDF i kopia ---------- */
+let libs=null;
+const inClaude=!!window.claude?.use;
+async function saveFile(name,data){
+  if(DL)return DL.save({filename:name,data});
+  if(inClaude)throw {code:'unavailable'};
+  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+function pdfHtml(){
+  const k=L.calc,c=k.cid?C(k.cid):null,V=vars();
+  const sims=V.map(simNote).filter(Boolean);
+  return `<div style="display:flex;justify-content:space-between;border-bottom:3px solid #9f8969;padding-bottom:12px;margin-bottom:18px"><div><div style="font-size:26px;font-weight:700;font-family:Montserrat,Arial,sans-serif">Podsumowanie wariantów kredytu</div><div>${c?esc(c.klient)+' · sprawa '+esc(c.id):'Wyliczenie bez przypisanej sprawy'}</div></div><div style="text-align:right">Doradca: ${esc(S.ust.doradca)}<br>${fdl(TODAY)}</div></div>
+  ${c?`<p><b>Cel:</b> ${c.cel==='zakup'?'zakup nieruchomości':'refinansowanie'} · <b>Kwota:</b> ${zl(c.kwota)}${c.wartosc?' · <b>Wartość nieruchomości:</b> '+zl(c.wartosc):''} · <b>Okres:</b> ${c.lata} lat</p>`:''}
+  <table><thead><tr><th>Wariant</th><th>Oprocentowanie</th><th>Rata</th><th>Odsetki</th><th>Prowizja</th><th>Ubezp. i opłaty</th><th>Jednorazowe</th><th>Koszt całkowity</th></tr></thead><tbody>
+  ${V.map(o=>{const x=calc(o);return `<tr><td><b>${esc(o.bank||'Wariant')}</b><br>${zl(o.kwota)}, ${o.lata} lat</td><td>${pc(o.opr)}<br>${o.typ==='stale'?'stałe '+o.stale+' lat':'zmienne'}</td><td><b>${zl(x.r)}</b></td><td>${zl(x.ods)}</td><td>${zl(x.prow)}</td><td>${zl(x.ub)}</td><td>${zl(x.jedn)}</td><td>${zl(x.calk)}</td></tr>`}).join('')}</tbody></table>
+  ${c&&c.cel==='refinansowanie'&&c.refi?.mies?`<div style="font-size:17px;font-weight:800;margin:22px 0 6px">Refinansowanie</div><p>Obecnie: ${pc(c.refi.opr)}, pozostało ${c.refi.mies} rat, koszty zmiany ${zl(c.refi.koszty)}.</p><table><thead><tr><th>Wariant</th><th>Rata teraz → po zmianie</th><th>Oszczędność / mies.</th><th>Koszt zmiany</th><th>Zwrot po</th></tr></thead><tbody>${V.map(o=>{const r=refiOf(c,o);return `<tr><td>${esc(o.bank||'Wariant')}</td><td>${zl(r.old)} → ${zl(r.nw)}</td><td>${zl(r.oszcz)}</td><td>${zl(r.koszt)}</td><td>${r.zwrot?r.zwrot+' mies.':'nie zwraca się'}</td></tr>`}).join('')}</tbody></table>`:''}
+  <div style="margin-top:22px;padding:12px;background:#f5f3f0;font-size:12.5px">${sims.length?'<b>Symulacja.</b> '+[...new Set(sims)].map(esc).join(' ')+'<br>':''}Wyliczenia mają charakter informacyjny i nie są ofertą w rozumieniu przepisów. Nie uwzględniają RRSO ani zmian stóp procentowych. Ostateczne warunki określa bank w decyzji kredytowej.</div>`;
+}
+async function exportPdf(btn){
+  const src=$('#pdfsrc');src.innerHTML=pdfHtml();
+  if(!DL&&inClaude)return dialog(`<h2 style="margin:0">Podgląd podsumowania</h2><div style="background:#fff;color:#1a1817;border-radius:10px;overflow:auto;max-height:60vh"><div style="padding:20px;min-width:640px">${src.innerHTML}</div></div><p class="m" style="margin:0">Zapis pliku PDF działa po otwarciu pulpitu na claude.ai. Tutaj możesz obejrzeć podsumowanie.</p><div class="acts"><button data-a="close">Zamknij</button></div>`);
+  btn.disabled=true;const lbl=btn.textContent;btn.textContent='Przygotowuję PDF…';
+  try{
+    libs=libs||Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+    await libs;
+    const cv=await html2canvas(src,{scale:2,backgroundColor:'#ffffff'});
+    const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+    const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),h=cv.height*W/cv.width;
+    for(let y=0;y<h;y+=H){if(y)pdf.addPage();pdf.addImage(cv,'PNG',0,-y,W,h)}
+    const c=L.calc.cid?C(L.calc.cid):null;
+    await saveFile('Podsumowanie-kredytu-'+(c?c.id:'wyliczenie')+'-'+TODAY+'.pdf',pdf.output('blob'));
+    toast('PDF zapisany');
+  }catch(e){libs=null;toast(e?.code==='declined'?'Zapis PDF anulowany':'Nie udało się utworzyć PDF'+(e?.code?' ('+e.code+')':''))}
+  finally{btn.disabled=false;btn.textContent=lbl}
+}
+async function backup(){
+  const txt=JSON.stringify({wersja:2,zapisano:TODAY,cases:S.cases,ust:S.ust},null,1);
+  if(DL||!inClaude){try{await saveFile('pulpit-doradcy-kopia-'+TODAY+'.json',txt);return toast('Kopia zapisana')}catch(e){if(e?.code==='declined')return toast('Zapis anulowany')}}
+  dialog(`<h2 style="margin:0">Kopia zapasowa</h2><p class="m" style="margin:0">Pobieranie plików działa po otwarciu pulpitu na claude.ai. Tutaj skopiuj tekst i zapisz go w pliku .json.</p><textarea id="bk" readonly>${esc(txt)}</textarea><div class="acts"><button data-a="close">Zamknij</button><button class="p" data-a="copybk">Kopiuj</button></div>`);
+}
+
+/* ---------- zdarzenia ---------- */
+const newCaseId=()=>{const y=new Date().getFullYear(),pre='KH-'+y+'-';const n=Math.max(0,...S.cases.filter(c=>c.id.startsWith(pre)).map(c=>parseInt(c.id.slice(pre.length))||0));return pre+String(n+1).padStart(3,'0')};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id,c=route.v==='karta'?C(route.id):null;
+  if(a==='undo')return undo();
+  if(a==='go')return go(b.dataset.h);
+  if(a==='open')return go('sprawa-'+id);
+  if(a==='close')return $('#dlg').close();
+  if(!ready)return;
+  if(a==='stage'){L.ui.etap=+b.dataset.i;L.ui.f='all';saveUI();return go('sprawy')}
+  if(a==='filt'){L.ui.f=b.dataset.f;saveUI();return render()}
+  if(a==='etapf'){L.ui.etap=+b.dataset.i;saveUI();return render()}
+  if(a==='done'){const x=C(id);return mut(()=>{log(x,'zadanie','Zrobione: '+x.krok.t);x.krok={t:'',termin:TODAY,osoba:osoby()[0]}},'Zrobione – ustal następny krok w karcie')}
+  if(a==='etap'&&c){const i=+b.dataset.i;if(i===c.etap)return;return mut(()=>{log(c,'zmiana','Etap: '+ETAPY[c.etap]+' → '+ETAPY[i]);c.etap=i},'Etap zmieniony')}
+  if(a==='doc'&&c){const d=c.docs.find(d=>d.id===b.dataset.d);if(!d||d.s===b.dataset.v)return;return mut(()=>{log(c,'dokument',d.n+': '+d.s+' → '+b.dataset.v);d.s=b.dataset.v})}
+  if(a==='deldoc'&&c)return mut(()=>c.docs=c.docs.filter(d=>d.id!==b.dataset.d),'Dokument usunięty z listy');
+  if(a==='unblock'&&c)return mut(()=>{log(c,'zmiana','Usunięto blokadę: '+c.blokada);c.blokada=''},'Blokada usunięta');
+  if(a==='block'&&c){dialog(`<h2 style="margin:0">Dodaj blokadę</h2><label>Powód blokady<input id="b-txt" placeholder="Np. Brak odpowiedzi banku w sprawie operatu"></label><label>Na kogo czekamy<select id="b-kto"><option value="klient">Na klienta</option><option value="bank">Na bank</option><option value="">Inne</option></select></label><div class="acts"><button data-a="close">Anuluj</button><button class="p" data-a="blockok">Zapisz</button></div>`);return $('#b-txt').focus()}
+  if(a==='blockok'&&c){const t=$('#b-txt').value.trim();if(!t)return $('#b-txt').focus();const kto=$('#b-kto').value;$('#dlg').close();return mut(()=>{c.blokada=t;c.czeka=kto;log(c,'zmiana','Blokada: '+t)},'Blokada dodana')}
+  if(a==='deltermin'&&c)return mut(()=>c.terminy=c.terminy.filter(t=>t.id!==b.dataset.t),'Termin usunięty');
+  if(a==='arch'&&c)return mut(()=>{c.arch=!c.arch;log(c,'zmiana',c.arch?'Sprawa zakończona':'Sprawa przywrócona')},c.arch?'Sprawa przywrócona':'Sprawa zakończona');
+  if(a==='delcase'&&c)return dialog(`<h2 style="margin:0">Usunąć sprawę ${esc(c.id)}?</h2><p>Znikną dane klienta ${esc(c.klient)}, dokumenty, oferty i historia. Zaraz po usunięciu możesz to jeszcze cofnąć. Jeśli sprawa jest tylko zakończona, wybierz „Zakończ sprawę”.</p><div class="acts"><button data-a="close">Anuluj</button><button class="w" data-a="delcaseok">Usuń sprawę</button></div>`);
+  if(a==='delcaseok'&&c){$('#dlg').close();mut(()=>S.cases=S.cases.filter(x=>x.id!==c.id),'Sprawa usunięta');return go('sprawy')}
+  if(a==='msg')return openMsg(id,b.dataset.t);
+  if(a==='copy'){const ta=$('#m-body'),txt='Temat: '+$('#m-sub').value+'\n\n'+ta.value;navigator.clipboard.writeText(txt).then(()=>toast('Skopiowano – wklej do poczty'),()=>{ta.select();toast('Zaznaczono treść – skopiuj Cmd/Ctrl+C')});return}
+  if(a==='copybk'){const ta=$('#bk');navigator.clipboard.writeText(ta.value).then(()=>toast('Skopiowano'),()=>{ta.select();toast('Zaznaczono – skopiuj Cmd/Ctrl+C')});return}
+  if(a==='sent'){
+    const x=C(id),t=$('#m-tpl').value,sub=$('#m-sub').value;$('#dlg').close();
+    return mut(()=>{log(x,'wiadomość','Wysłano do klienta: „'+sub+'”');if(t==='dok'){x.czeka='klient';x.krok={t:'Odebrać brakujące dokumenty od klienta',termin:day(3),osoba:osoby().includes('Klient')?'Klient':osoby()[0]}}},'Zapisano w historii sprawy');
+  }
+  if(a==='new'){dialog(`<h2 style="margin:0">Nowa sprawa</h2><form data-form="new" style="display:grid;gap:10px"><label>Klient<input id="n-kl" required placeholder="Imię i nazwisko"></label><div class="fg"><label>Cel<select id="n-cel"><option value="zakup">Zakup</option><option value="refinansowanie">Refinansowanie</option></select></label><label>Kwota / saldo (zł)<input id="n-kw" type="number"></label><label>Wartość nieruch. (zł)<input id="n-wa" type="number"></label><label>Okres (lata)<input id="n-la" type="number" value="30"></label><label>Dochód netto / mies.<input id="n-do" type="number"></label></div><div class="fg"><label>E-mail<input id="n-em" type="email"></label><label>Telefon<input id="n-te" type="tel"></label></div><div class="fg"><label>Pierwsze spotkanie<input id="n-sp" type="date" value="${day(1)}"></label><label>Godzina<input id="n-sg" type="time"></label></div><div class="acts"><button type="button" data-a="close">Anuluj</button><button class="p">Utwórz i otwórz</button></div></form>`);return $('#n-kl').focus()}
+  if(a==='savevar'){
+    const k=L.calc;if(vars().length>=4)return;
+    soft(()=>{const v={id:rid(),bank:k.bank||'Wariant '+(vars().length+1),kwota:+k.kwota,lata:+k.lata,opr:+k.opr,typ:k.typ,stale:k.typ==='zmienne'?0:+k.stale,prow:+k.prow,ubezp:+k.ubezp,jedn:+k.jedn};vars().push(v);if(k.cid)log(C(k.cid),'oferta','Zapisano wariant: '+v.bank+', '+pc(v.opr)+', rata '+zl(calc(v).r))});
+    render();return toast('Wariant zapisany',true);
+  }
+  if(a==='delvar'){soft(()=>{const V=vars(),i=V.findIndex(v=>v.id===b.dataset.v);if(i>=0)V.splice(i,1)});render();return toast('Wariant usunięty',true)}
+  if(a==='loadvar'){const v=vars().find(v=>v.id===b.dataset.v);Object.assign(L.calc,{kwota:v.kwota,lata:v.lata,opr:v.opr,typ:v.typ,stale:v.stale||5,prow:v.prow,ubezp:v.ubezp,jedn:v.jedn||0,bank:v.bank,pid:''});saveUI();return render()}
+  if(a==='useprod'){const p=S.ust.produkty.find(p=>p.id===b.dataset.p);Object.assign(L.calc,pvar(p,L.calc),{bank:plabel(p),pid:p.id});saveUI();render();return $('#out').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(a==='pdf')return exportPdf(b);
+  if(a==='addprod')return mut(()=>S.ust.produkty.push({id:rid(),bank:'',nazwa:'',typ:'stale',opr:null,marza:null,stale:5,prow:0,ubezp:0,jedn:0,ltv:80,wazne:'',uwagi:''}),'Produkt dodany');
+  if(a==='dupprod'){const p=S.ust.produkty.find(p=>p.id===b.dataset.p);return mut(()=>S.ust.produkty.push({...clone(p),id:rid(),nazwa:(p.nazwa||'')+' (kopia)'}),'Produkt zduplikowany')}
+  if(a==='delprod')return mut(()=>S.ust.produkty=S.ust.produkty.filter(p=>p.id!==b.dataset.p),'Produkt usunięty');
+  if(a==='deftpl')return mut(()=>S.ust.tpl[b.dataset.t]=clone(DEFTPL[b.dataset.t]),'Przywrócono szablon');
+  if(a==='backup')return backup();
+  if(a==='wipe')return dialog(`<h2 style="margin:0">Usunąć wszystkie dane?</h2><p>Znikną wszystkie sprawy, produkty banków i Twoje ustawienia. Zrób najpierw kopię zapasową. Zaraz po usunięciu można to jeszcze cofnąć przyciskiem „Cofnij”.</p><div class="acts"><button data-a="close">Anuluj</button><button class="w" data-a="wipeok">Usuń wszystko</button></div>`);
+  if(a==='wipeok'){$('#dlg').close();L.calc=null;saveUI();return mut(()=>{S={cases:[],ust:defUst()}},'Wszystkie dane usunięte')}
+  if(a==='importok'){$('#dlg').close();const d=window._imp;window._imp=null;L.calc=null;saveUI();return mut(()=>{S={cases:d.cases,ust:fixUst(d.ust)}},'Kopia wczytana')}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('tr[data-a=open]'))go('sprawa-'+e.target.dataset.id);
+  if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#q').focus()}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.dataset.form;if(!f)return;e.preventDefault();if(!ready)return;
+  const c=route.v==='karta'?C(route.id):null;
+  if(f==='adddoc'&&c){const n=$('#k-newdoc').value.trim();if(!n)return;return mut(()=>{c.docs.push({id:rid(),n,s:'brak'});log(c,'dokument','Dodano wymagany dokument: '+n)},'Dokument dodany')}
+  if(f==='note'&&c){const t=$('#k-note').value.trim();if(!t)return $('#k-note').focus();return mut(()=>c.hist.push({d:TODAY,typ:$('#k-ntyp').value,t:now()+' · '+t}),'Wpis dodany')}
+  if(f==='termin'&&c){const d=$('#k-tdata').value,t=$('#k-topis').value.trim();if(!d||!t)return $('#k-topis').focus();return mut(()=>c.terminy.push({id:rid(),d,g:$('#k-tgodz').value,t,typ:$('#k-ttyp').value}),'Termin dodany')}
+  if(f==='new'){
+    const kl=$('#n-kl').value.trim();if(!kl)return;
+    const id=newCaseId(),cel=$('#n-cel').value,sp=$('#n-sp').value,sg=$('#n-sg').value;
+    const nc={id,klient:kl,email:$('#n-em').value.trim(),tel:$('#n-te').value.trim(),cel,kwota:+$('#n-kw').value||0,wartosc:+$('#n-wa').value||0,lata:+$('#n-la').value||30,dochod:+$('#n-do').value||0,zobow:0,etap:0,czeka:'',blokada:'',arch:false,
+      docs:(S.ust.docs[cel]||[]).map(n=>({id:rid(),n,s:'brak'})),oferty:[],hist:[{d:TODAY,typ:'zmiana',t:'Utworzono sprawę'}],
+      krok:{t:'Pierwsze spotkanie: cel, dochody, wkład własny',termin:sp||TODAY,osoba:osoby()[0]},
+      terminy:sp?[{id:rid(),d:sp,g:sg,t:'Pierwsze spotkanie',typ:'spotkanie'}]:[],refi:cel==='refinansowanie'?{opr:0,mies:0,koszty:0}:null};
+    $('#dlg').close();soft(()=>S.cases.push(nc));go('sprawa-'+id);toast('Sprawa '+id+' utworzona',true);
+  }
+});
+const setPath=(o,p,v)=>{const ks=p.split('.');let x=o;for(const k of ks.slice(0,-1)){if(x[k]==null)x[k]={};x=x[k]}x[ks.at(-1)]=v};
+const getPath=(o,p)=>p.split('.').reduce((x,k)=>x?.[k],o);
+const val=t=>{const k=t.dataset.kind||(t.type==='number'?'num':'');return k==='num'?(t.value===''?null:+t.value):k==='csv'?t.value.split(',').map(s=>s.trim()).filter(Boolean):k==='lines'?t.value.split('\n').map(s=>s.trim()).filter(Boolean):t.value};
+document.addEventListener('change',e=>{
+  const t=e.target;if(!ready)return;
+  if(t.id==='m-tpl'){const c=C(t.dataset.id),T=S.ust.tpl[t.value];$('#m-sub').value=fill(T.s,c);$('#m-body').value=fill(T.b,c);return}
+  if(t.id==='p-case'){L.calc=null;saveUI();return go(t.value?'porownywarka-'+t.value:'porownywarka')}
+  if(t.id==='p-prod'){const p=S.ust.produkty.find(p=>p.id===t.value);if(p)Object.assign(L.calc,pvar(p,L.calc),{bank:plabel(p),pid:p.id});else L.calc.pid='';saveUI();return render()}
+  if(t.id==='u-import'){
+    const f=t.files[0];if(!f)return;
+    f.text().then(txt=>{let d;try{d=JSON.parse(txt)}catch(e){return toast('To nie jest poprawny plik kopii')}
+      if(!Array.isArray(d.cases))return toast('W pliku nie ma listy spraw');
+      window._imp=d;dialog(`<h2 style="margin:0">Wczytać kopię?</h2><p>Plik zawiera ${d.cases.length} spraw${d.ust?.produkty?' i '+d.ust.produkty.length+' produktów banków':''}. Zastąpi obecne dane w pulpicie (zaraz potem możesz to cofnąć).</p><div class="acts"><button data-a="close">Anuluj</button><button class="p" data-a="importok">Wczytaj</button></div>`)});
+    t.value='';return;
+  }
+  if(t.dataset.c&&route.v==='karta'){
+    const c=C(route.id),p=t.dataset.c,v=val(t),old=getPath(c,p);
+    if(old===v)return;
+    const lbl=t.closest('label')?.firstChild?.textContent?.trim()||p;
+    soft(()=>{setPath(c,p,v);if(['cel','czeka','kwota','lata','wartosc'].includes(p))log(c,'zmiana',lbl+': '+(old??'—')+' → '+(v??'—'))});
+    if(p==='cel'){if(v==='refinansowanie'&&!c.refi)c.refi={opr:0,mies:0,koszty:0};render()}
+    else{const d=$('#derived');if(d)d.innerHTML=derived(c)}
+    return toast('Zapisano',true);
+  }
+  if(t.dataset.r&&route.v==='por'){const c=C(L.calc.cid);soft(()=>{c.refi=c.refi||{};c.refi[t.dataset.r]=+t.value||0});return updCalc()}
+  if(t.dataset.u){soft(()=>setPath(S.ust,t.dataset.u,val(t)));if(t.dataset.u==='refV')render();return toast('Zapisano',true)}
+  if(t.dataset.p){
+    const p=S.ust.produkty.find(p=>p.id===t.dataset.p);if(!p)return;
+    soft(()=>p[t.dataset.pf]=val(t));
+    if(['typ','marza','wazne'].includes(t.dataset.pf))render();
+    return toast('Zapisano',true);
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset.k;
+  if(k&&L.calc){
+    L.calc[k]=t.type==='number'||t.type==='range'?+t.value:t.value;
+    if(k!=='bank')L.calc.pid='';
+    const tw=document.getElementById(t.id.endsWith('-r')?t.id.slice(0,-2):t.id+'-r');if(tw&&tw!==t)tw.value=t.value;
+    if(k==='typ'){const s=$('#p-stale');if(s)s.disabled=t.value==='zmienne'}
+    if(k!=='bank'){const ps=$('#p-prod');if(ps)ps.value=''}
+    updCalc();clearTimeout(window._cs);window._cs=setTimeout(saveUI,500);
+  }
+  if(t.id==='q')search();
+});
+
+/* ---------- wyszukiwarka ---------- */
+let hl=0;
+function search(){
+  const q=$('#q').value.trim().toLowerCase(),r=$('#res');
+  if(!q){r.hidden=true;return}
+  const LS=S.cases.filter(c=>[c.klient,c.id,c.email,c.tel].join(' ').toLowerCase().includes(q)).slice(0,8);
+  hl=0;
+  r.innerHTML=LS.map((c,i)=>`<a href="#sprawa-${esc(c.id)}" class="${i?'':'hl'}"><b>${esc(c.klient)}</b> <span class="m">${esc(c.id)} · ${c.arch?'zakończona':esc(ETAPY[c.etap])}</span></a>`).join('')||'<a>Brak wyników</a>';
+  r.hidden=false;
+}
+$('#q').addEventListener('keydown',e=>{
+  const as=[...$('#res').querySelectorAll('a[href]')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+as.length)%Math.max(1,as.length);as.forEach((a,i)=>a.classList.toggle('hl',i===hl))}
+  if(e.key==='Enter'&&as[hl]){location.hash=as[hl].getAttribute('href');$('#q').value='';$('#res').hidden=true;$('#q').blur()}
+  if(e.key==='Escape'){$('#q').value='';$('#res').hidden=true}
+});
+$('#res').addEventListener('click',()=>{$('#q').value='';$('#res').hidden=true});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.srch'))$('#res').hidden=true});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#tbl',S.cases.map(c=>({'Sprawa':c.id,'Klient':c.klient,'Cel':c.cel,'Kwota':zl(c.kwota),'Etap':ETAPY[c.etap],'Następny krok':(c.krok?.t||'')+' '+(c.krok?.termin||''),'Status':c.arch?'zakończona':c.czeka||'w toku','Blokada':c.blokada||''}))));
+
+/* ---------- start ---------- */
+status();render();
+initStore();
+window.claude?.use?.('downloads').then(x=>{DL=x}).catch(()=>{});
+}
+</script>
+</body>
+</html>
